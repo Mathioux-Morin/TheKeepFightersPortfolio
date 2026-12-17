@@ -445,12 +445,12 @@ Critères d'acceptation :
 
 ### UC-14 — Gérer ses liens sociaux
 
-- **US-14.1** — En tant que membre, je veux ajouter, modifier ou supprimer mes liens GitHub, Discord, YouTube et LinkedIn, afin que les visiteurs puissent me contacter ou voir mon activité.
+- **US-14.1** — En tant que membre, je veux ajouter, modifier ou supprimer mes liens (GitHub, Discord, YouTube, LinkedIn…), afin que les visiteurs puissent me contacter ou voir mon activité.
 - **US-14.2** — En tant que membre, je veux choisir l'ordre de mes liens, afin de mettre en premier le plus important.
 
 Critères d'acceptation :
 
-- tous les liens sont facultatifs, avec au plus un lien par réseau ;
+- tous les liens sont facultatifs ; un membre peut en avoir plusieurs du même réseau (par exemple deux chaînes YouTube), distingués par un libellé ;
 - une adresse invalide est refusée.
 
 ### UC-15 — Gérer son parcours
@@ -482,7 +482,7 @@ Critères d'acceptation :
 Critères d'acceptation :
 
 - le nom d'une techno est unique ;
-- les catégories sont : langage, framework, base de données, outil et IA ;
+- chaque techno a une catégorie, par exemple langage, framework, outil, design ou savoir-être ; la liste peut évoluer, elle est tenue à jour dans le [dictionnaire de données](../database/data_dictionary.md#table-skills) ;
 - supprimer une techno utilisée demande une confirmation qui indique combien de profils et de projets la perdront.
 
 ### UC-18 — Gérer un projet

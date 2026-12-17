@@ -445,12 +445,12 @@ Acceptance criteria:
 
 ### UC-14 — Manage one's social links
 
-- **US-14.1** — As a member, I want to add, edit or delete my GitHub, Discord, YouTube and LinkedIn links, so that visitors can contact me or see my activity.
+- **US-14.1** — As a member, I want to add, edit or delete my links (GitHub, Discord, YouTube, LinkedIn…), so that visitors can contact me or see my activity.
 - **US-14.2** — As a member, I want to choose the order of my links, so that the most important one comes first.
 
 Acceptance criteria:
 
-- every link is optional, with at most one link per network;
+- every link is optional; a member can have several links of the same network (e.g. two YouTube channels), told apart by a label;
 - an invalid address is rejected.
 
 ### UC-15 — Manage one's background
@@ -482,7 +482,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - the name of a technology is unique;
-- the categories are: language, framework, database, tool and AI;
+- each technology has a category, e.g. language, framework, tool, design or soft skill; the list can change, it is kept up to date in the [data dictionary](../database/data_dictionary.md#table-skills);
 - deleting a technology in use asks for a confirmation that says how many profiles and projects will lose it.
 
 ### UC-18 — Manage a project
