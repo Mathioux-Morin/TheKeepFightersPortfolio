@@ -1,5 +1,5 @@
 # Portfolio PostgreSQL database, with the init scripts built in.
-FROM postgres:18.6-alpine
+FROM postgres:19.0-alpine
 
 # - gosu is only used by the entrypoint to switch from root to postgres: useless since the
 #   container already runs as postgres (USER below), and it ships a vulnerable Go stdlib.
