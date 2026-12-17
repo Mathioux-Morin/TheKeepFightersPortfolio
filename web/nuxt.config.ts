@@ -65,9 +65,9 @@ export default defineNuxtConfig({
 
   vite: {
     // Dependencies pre-bundled at startup: otherwise Vite discovers them when a page using them
-    // first loads (zod on the login page, the devtools) and reloads the page
+    // first loads (zod on the login page) and reloads the page
     optimizeDeps: {
-      include: ['zod', '@vue/devtools-core']
+      include: ['zod']
     }
   },
 
