@@ -38,9 +38,13 @@ def jwt_env(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture
 def engine() -> Iterator[Engine]:
-    """In-memory SQLite database, shared between threads (TestClient) thanks to StaticPool."""
+    """In-memory SQLite database, shared between threads (TestClient) thanks to StaticPool.
+
+    Only holds the `users` table, enough for the authentication: the other tables use PostgreSQL
+    types and are tested on PostgreSQL (see test_models.py).
+    """
     engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
-    SQLModel.metadata.create_all(engine)
+    SQLModel.metadata.create_all(engine, tables=[SQLModel.metadata.tables["users"]])
     yield engine
     engine.dispose()
 
@@ -67,6 +71,7 @@ def client(engine: Engine) -> Iterator[TestClient]:
     """HTTP client of the application, plugged into the test database."""
 
     def override_get_session() -> Iterator[Session]:
+        """Replace `get_session` with a session on the test database."""
         with Session(engine) as session:
             yield session
 

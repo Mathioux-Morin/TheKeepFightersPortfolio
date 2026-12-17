@@ -152,6 +152,14 @@ uv run ty check       # type checking
 uv run pytest         # tests
 ```
 
+The tests of the ORM models need a real PostgreSQL 19 server and are skipped without `TEST_DATABASE_URL`. They create a temporary database from [`db/init/`](../db/init) and [`db/seed/`](../db/seed), then drop it: the development database, on the same server, is not touched.
+
+```bash
+TEST_DATABASE_URL=postgresql://portfolio:password@localhost:5432/portfolio uv run pytest
+```
+
+In PowerShell, set the variable first: `$env:TEST_DATABASE_URL = "postgresql://..."`.
+
 ---
 
 ## Architecture
@@ -164,6 +172,13 @@ uv run pytest         # tests
 ├── routers/                         # Router layer (HTTP)
 │   ├── authentication.py            # JWT authentication route
 │   └── schemas/                     # Pydantic request and response models
+│       ├── base.py                  # Base classes and shared types (translated text, slug, URL)
+│       ├── experience.py            # Experiences
+│       ├── link.py                  # Link kinds, links of a member or an experience
+│       ├── media.py                 # Uploaded files, profile picture and CVs
+│       ├── profile.py               # Profiles
+│       ├── project.py               # Projects, members and gallery
+│       ├── skill.py                 # Skill catalog and skills of a member
 │       ├── token.py                 # Token schema
 │       └── user.py                  # Login credentials (UserLogin)
 ├── service/                         # Business layer
@@ -171,11 +186,12 @@ uv run pytest         # tests
 │   │   └── security.py              # bcrypt check, JWT token creation and decoding
 │   ├── db/                          # Database access (PostgreSQL / SQLModel)
 │   │   ├── database.py              # Engine and session management
-│   │   └── models.py                # ORM models (SQL tables)
+│   │   └── models/                  # ORM models, one file per SQL table
+│   │       └── types.py             # Types shared by the models (enumerated values, L10n)
 │   └── settings/                    # Environment variable loading
 │       ├── auth.py
 │       └── database.py
-└── tests/                           # pytest tests (in-memory SQLite database)
+└── tests/                           # pytest tests (in-memory SQLite, PostgreSQL for the models)
 ```
 
 ---
