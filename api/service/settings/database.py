@@ -15,5 +15,9 @@ class DatabaseSettings(BaseSettings):
 
 
 def get_database_settings() -> DatabaseSettings:
-    """Read the database settings from the environment variables."""
+    """Read the database settings from the environment variables.
+
+    Returns:
+        DatabaseSettings: The settings read from the `DATABASE_*` variables.
+    """
     return DatabaseSettings()

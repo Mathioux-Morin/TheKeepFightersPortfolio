@@ -16,5 +16,9 @@ class JwtSettings(BaseSettings):
 
 
 def get_jwt_settings() -> JwtSettings:
-    """Read the JWT settings from the environment variables."""
+    """Read the JWT settings from the environment variables.
+
+    Returns:
+        JwtSettings: The settings read from the `JWT_*` variables.
+    """
     return JwtSettings()

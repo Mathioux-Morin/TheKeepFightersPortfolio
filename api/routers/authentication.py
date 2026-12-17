@@ -45,7 +45,18 @@ def login_for_access_token(
     ],
     session: Annotated[Session, Depends(get_session)],
 ) -> Token:
-    """Issue a JWT access token when the login and password match a user in the database."""
+    """Issue a JWT access token when the login and password match a user in the database.
+
+    Args:
+        credentials (UserLogin): The login and password sent in the body.
+        session (Session): The database session.
+
+    Returns:
+        Token: The access token of the user.
+
+    Raises:
+        HTTPException: 401 if the login or password is incorrect.
+    """
     # Synchronous route (`def`): the bcrypt check and the SQL query are blocking,
     # so FastAPI runs it in a separate thread.
     user = authenticate_user(session, credentials.login, credentials.password.get_secret_value())

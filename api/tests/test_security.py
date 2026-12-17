@@ -21,6 +21,7 @@ def protected_client() -> TestClient:
 
     @app.get("/me")
     async def read_me(user_id: Annotated[int, Depends(get_current_user_id)]) -> dict[str, int]:
+        """Return the id of the logged-in user."""
         return {"id": user_id}
 
     return TestClient(app)
